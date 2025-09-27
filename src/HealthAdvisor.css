@@ -1,137 +1,151 @@
-/* Global resets and font */
-body {
+/* Apply a global reset and define a basic font */
+* {
   margin: 0;
   padding: 0;
-  font-family: Arial, sans-serif;
-}
-
-/* Ensure all elements use border-box sizing */
-*,
-*::before,
-*::after {
   box-sizing: border-box;
 }
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f2f5;
+}
 
-/* Container with an attractive gradient background */
+/* Container for the entire advisor component */
 .advisor-container {
-  background: linear-gradient(135deg, #f6d365, #fda085);
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   min-height: 100vh;
+  /* A pleasant gradient background */
+  background: linear-gradient(135deg, #74ebd5 0%, #acb6e5 100%);
   padding: 20px;
 }
 
-/* Form styling with a translucent background, rounded corners, and shadow */
+/* Styling for the form card */
 .advisor-form {
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 12px;
-  padding: 40px;
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   width: 100%;
   max-width: 500px;
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  text-align: left;
 }
 
-/* Title styling */
+/* Heading styling */
 .advisor-form h2 {
-  font-size: 2.5rem;
   color: #333;
-  margin-bottom: 24px;
-  text-align: center;
-}
-
-/* Input field styling */
-.advisor-input {
-  width: 100%;
-  padding: 12px 16px;
-  font-size: 1.1rem;
-  border: 2px solid #ddd;
-  border-radius: 8px;
   margin-bottom: 20px;
-  transition: border-color 0.3s ease;
+  text-align: center;
 }
 
-.advisor-input:focus {
-  border-color: #fda085;
-  outline: none;
+/* Styling for form labels */
+.advisor-form label {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 5px;
+  color: #555;
 }
 
-/* Buttons container styling */
-.advisor-btns {
+/* Uniform styling for inputs, selects, and textareas */
+.advisor-form input,
+.advisor-form select,
+.advisor-form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+/* Container for the form buttons */
+.advisor-buttons {
   display: flex;
-  gap: 16px;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 15px;
 }
 
-/* Common button styling */
-.advisor-btn {
-  flex: 1;
-  padding: 12px;
-  font-size: 1.1rem;
+/* General button styling */
+.advisor-buttons button {
+  padding: 10px 20px;
   border: none;
-  border-radius: 8px;
+  border-radius: 4px;
+  font-size: 16px;
   cursor: pointer;
-  transition: background 0.3s ease;
+  transition: opacity 0.2s;
+}
+.advisor-buttons button:hover {
+  opacity: 0.9;
 }
 
-/* Get Suggestion button styling */
-.suggestion-btn {
-  background-color: #f6d365;
-  color: #333;
+/* Specific styling for the Submit button */
+.advisor-buttons button:first-child {
+  background-color: #28a745;
+  color: #fff;
 }
 
-.suggestion-btn:hover {
-  background-color: #fda085;
+/* Specific styling for the Clear button */
+.advisor-buttons button:last-child {
+  background-color: #dc3545;
+  color: #fff;
 }
 
-/* Clear button styling */
-.clear-btn {
-  background-color: #ddd;
-  color: #333;
+/* Styling for the loading indicator */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 15px;
 }
-
-.clear-btn:hover {
-  background-color: #ccc;
-}
-
-/* Loading indicator styling */
-.advisor-loading {
-  text-align: center;
-  margin-top: 20px;
-}
-
 .loader {
-  border: 4px solid rgba(0, 0, 0, 0.1);
-  border-top: 4px solid #fda085;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #3498db;
   border-radius: 50%;
-  width: 40px;
-  height: 40px;
+  width: 30px;
+  height: 30px;
   animation: spin 1s linear infinite;
-  margin: auto;
+  margin-bottom: 10px;
 }
 
-/* Error message styling */
-.advisor-error {
-  color: #e53e3e;
-  text-align: center;
-  margin-top: 20px;
-  font-size: 1.1rem;
-}
-
-/* Suggestion card styling */
-.advisor-card {
-  background: #fff;
-  border: 2px solid #fda085;
-  border-radius: 12px;
-  padding: 20px;
-  margin-top: 20px;
-  font-size: 1.2rem;
-  color: #333;
-  text-align: center;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-/* Keyframes for loader animation */
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Styling for error messages */
+.error-message {
+  color: #dc3545;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+/* Styling for the suggestion card */
+.suggestion-card {
+  background-color: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Styling for the copy button inside the suggestion card */
+.copy-button {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 4px;
+  background-color: #007bff;
+  color: #fff;
+  cursor: pointer;
+  margin-left: 10px;
+  transition: opacity 0.2s;
+}
+.copy-button:hover {
+  opacity: 0.8;
 }
